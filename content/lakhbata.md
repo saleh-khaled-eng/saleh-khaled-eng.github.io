@@ -1,5 +1,6 @@
 ---
 order: 8
+hidden: true
 title: "Lakhbata"
 summary: "An Arabic party trivia game where everyone types on their phone and the keyboard keeps scrambling."
 year: 2026
