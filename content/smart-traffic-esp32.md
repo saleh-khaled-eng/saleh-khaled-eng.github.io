@@ -1,5 +1,6 @@
 ---
 order: 5
+hidden: true
 title: "Smart Traffic Intersection"
 summary: "A traffic light controller that gives emergency vehicles priority, built with FreeRTOS on an ESP32-S3."
 year: 2026

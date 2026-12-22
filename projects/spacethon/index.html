@@ -31,7 +31,7 @@
   <h1>Satellite Fault Detection</h1>
   <p class="summary">An LSTM model that finds faults in real NASA satellite telemetry, built at the Spacethon 2026 hackathon.</p>
   <div class="tags"><span>Python</span><span>LSTM</span><span>Keras</span><span>Anomaly detection</span><span>Time series</span></div>
-  <img class="hero" src="../../assets/spacethon/cover.png" alt="">
+  <figure class="hero"><img src="../../assets/spacethon/cover.png" alt="Fault found in real NASA satellite data" loading="lazy"><figcaption>Fault found in real NASA satellite data</figcaption></figure>
   <div class="layout">
     <aside><dl><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Team member</dd></div><div><dt>Team</dt><dd>hackathon team</dd></div></dl><div class="links"></div></aside>
     <div class="prose"><h3>Problem</h3>
@@ -44,9 +44,9 @@
 <ul><li>Precision 88.9 % and recall 84.2 % on 8,179 minutes of test data.</li><li>1,031 fault minutes flagged correctly and 129 false ones.</li><li>The filter reduced false alarms from 285 to 129.</li></ul>
 <p>We reached this after five attempts. The first model, an Isolation Forest, had a precision of only 4.2 %, because it looked at each point alone and ignored time. The final numbers come from one channel with one fault, so they do not show how the model would perform on other channels.</p></div>
   </div>
-  <div class="gallery"><img src="../../assets/spacethon/1.jpg" alt="" loading="lazy"><img src="../../assets/spacethon/2.jpg" alt="" loading="lazy"></div>
+  <div class="gallery"><figure><img src="../../assets/spacethon/1.jpg" alt="Model error jumps when the fault starts" loading="lazy"><figcaption>Model error jumps when the fault starts</figcaption></figure><figure><img src="../../assets/spacethon/2.jpg" alt="Precision of each model we tried" loading="lazy"><figcaption>Precision of each model we tried</figcaption></figure></div>
   <nav class="pager">
-    <a href="../smart-traffic-esp32/">← Smart Traffic Intersection</a>
+    <a href="../fpv-drone/">← FPV Freestyle Drone</a>
     <a href="../skycheck/">SkyCheck →</a>
   </nav>
 </article>

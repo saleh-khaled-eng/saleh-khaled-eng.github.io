@@ -8,6 +8,11 @@ role: "Team member"
 team: "team of 2"
 repo: https://github.com/saleh-khaled-eng/medirun
 video: https://youtu.be/HagTkJxsstw
+card: "Self-driving car that delivers medicine in hospitals"
+caption_cover: "3D illustration of the delivery car"
+caption_1: "The real car following its line"
+caption_2: "FreeRTOS tasks across the two ESP32 cores"
+caption_3: "On-board model recognising a door sign"
 ---
 
 ## Problem

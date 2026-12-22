@@ -15,12 +15,16 @@ order: 1
 ---
 Markdown body.
 
+"card" is the short line under the project on the home page.
+Captions: add caption_cover, caption_1, caption_2... (image file name without extension).
+"hidden: true" keeps a project off the site.
 Images live in assets/<slug>/ (cover.png or cover.jpg, plus any others).
 Run: python3 tools/build.py   (writes index.html and projects/<slug>/index.html)
 """
 import html
 import os
 import re
+import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -114,6 +118,18 @@ ICON_GH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0
 ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>'
 
 
+def caption(p, filename):
+    """Text of caption_<file name without extension> from the front matter."""
+    return html.escape(p.get("caption_" + os.path.splitext(filename)[0].lower(), "") if filename else "")
+
+
+def figure(p, filename, cls=""):
+    cap = caption(p, filename)
+    src = f'../../assets/{p["slug"]}/{filename}'
+    return (f'<figure{cls}><img src="{src}" alt="{cap}" loading="lazy">'
+            + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
+
+
 def page(title, body, depth, desc):
     up = "../" * depth
     return f"""<!DOCTYPE html>
@@ -184,11 +200,15 @@ def main():
         img = (f'<img src="assets/{p["slug"]}/{p["cover"]}" alt="{html.escape(p.get("title", p["slug"]))}" loading="lazy">'
                if p["cover"] else '<div class="ph"></div>')
         cards.append(f'<a class="{cls}" href="projects/{p["slug"]}/"><div class="thumb">{img}</div>'
-                     f'<span class="ctitle">{html.escape(p.get("title", p["slug"]))}</span></a>')
+                     f'<span class="ctitle">{html.escape(p.get("title", p["slug"]))}</span>'
+                     + (f'<span class="ccap">{html.escape(p["card"])}</span>' if p.get("card") else "") + "</a>")
     index = f'<section id="projects" class="grid">\n' + "\n".join(cards) + "\n</section>"
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
         page(f"{NAME} · Projects", index, 0, f"{NAME}, {TITLE}. Selected engineering projects."))
 
+    pdir = os.path.join(ROOT, "projects")
+    if os.path.isdir(pdir):
+        shutil.rmtree(pdir)
     for i, p in enumerate(projects):
         s = p["slug"]
         tags = p.get("tags") or []
@@ -203,8 +223,8 @@ def main():
             links.append(f'<a class="btn" href="{p["repo"]}">{ICON_GH} Source code</a>')
         if p.get("video") and p["video"].lower() != "none":
             links.append(f'<a class="btn" href="{p["video"]}">▶ Watch demo</a>')
-        hero = f'<img class="hero" src="../../assets/{s}/{p["cover"]}" alt="">' if p["cover"] else ""
-        gal = "".join(f'<img src="../../assets/{s}/{g}" alt="" loading="lazy">' for g in p["gallery"])
+        hero = figure(p, p["cover"], ' class="hero"') if p["cover"] else ""
+        gal = "".join(figure(p, g) for g in p["gallery"])
         prev_p = projects[i - 1] if i > 0 else projects[-1]
         next_p = projects[(i + 1) % len(projects)]
         body = f"""<article class="project">

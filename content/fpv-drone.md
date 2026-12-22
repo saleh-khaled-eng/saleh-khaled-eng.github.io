@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 title: "FPV Freestyle Drone"
 summary: "A 5-inch FPV drone with a 3D-printed frame, built, configured and flown at the KFUPM FabLab."
 year: 2026
@@ -7,6 +7,10 @@ tags: [FPV, 3D printing, Betaflight, ExpressLRS, Soldering]
 role: "Build, soldering and configuration, with a teammate"
 team: "team of 2"
 repo: none
+card: "5-inch drone built from parts and a 3D-printed frame"
+caption_cover: "The finished 5-inch drone, ready to fly"
+caption_1: "Soldering and wiring the 3D-printed frame"
+caption_2: "Top view with the battery strapped on"
 ---
 
 ## Goal

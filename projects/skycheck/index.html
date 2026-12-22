@@ -31,7 +31,7 @@
   <h1>SkyCheck</h1>
   <p class="summary">A pre-flight check that measures the health of each drone motor and blocks arming when one is faulty.</p>
   <div class="tags"><span>ESP32-S3</span><span>MQTT over TLS</span><span>Python</span><span>Flask</span><span>Mosquitto</span><span>MAVLink</span><span>scikit-learn</span><span>ThingsBoard</span></div>
-  <img class="hero" src="../../assets/skycheck/cover.png" alt="">
+  <figure class="hero"><img src="../../assets/skycheck/cover.png" alt="The test drone with the SkyCheck box on top" loading="lazy"><figcaption>The test drone with the SkyCheck box on top</figcaption></figure>
   <div class="layout">
     <aside><dl><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Team member</dd></div><div><dt>Team</dt><dd>team of 4</dd></div></dl><div class="links"><a class="btn" href="https://github.com/saleh-khaled-eng/SkyCheck/tree/final-implementation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg> Source code</a></div></aside>
     <div class="prose"><h3>Problem</h3>
@@ -44,7 +44,7 @@
 <ul><li>0 false alarms in 40 healthy motor results.</li><li>Every tape fault was detected, including a very small one that only the neighbouring sensors could see.</li><li>It found a real fault nobody planned: a wire pressing on a motor.</li><li>The decision takes 55 to 69 ms, and the median MQTT round trip is 8.1 ms.</li><li>Arming was blocked on the real Pixhawk until a new check passed.</li></ul>
 <p>The simple baseline ratio worked as well as the machine learning score, so it makes the decision. All tests were on one drone, at 15 % throttle, without propellers.</p></div>
   </div>
-  <div class="gallery"><img src="../../assets/skycheck/1.jpg" alt="" loading="lazy"><img src="../../assets/skycheck/2.jpg" alt="" loading="lazy"><img src="../../assets/skycheck/3.jpg" alt="" loading="lazy"></div>
+  <div class="gallery"><figure><img src="../../assets/skycheck/1.jpg" alt="Motor with its vibration sensor, status LEDs behind" loading="lazy"><figcaption>Motor with its vibration sensor, status LEDs behind</figcaption></figure><figure><img src="../../assets/skycheck/2.jpg" alt="Propellers off, ready for a check" loading="lazy"><figcaption>Propellers off, ready for a check</figcaption></figure><figure><img src="../../assets/skycheck/3.jpg" alt="Dashboard after a passed check: READY to fly" loading="lazy"><figcaption>Dashboard after a passed check: READY to fly</figcaption></figure></div>
   <nav class="pager">
     <a href="../spacethon/">← Satellite Fault Detection</a>
     <a href="../antenna-77ghz-array/">77 GHz Radar Antenna Array →</a>

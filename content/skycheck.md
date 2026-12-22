@@ -7,6 +7,11 @@ tags: [ESP32-S3, MQTT over TLS, Python, Flask, Mosquitto, MAVLink, scikit-learn,
 role: "Team member"
 team: "team of 4"
 repo: https://github.com/saleh-khaled-eng/SkyCheck/tree/final-implementation
+card: "Checks drone motors before every flight"
+caption_cover: "The test drone with the SkyCheck box on top"
+caption_1: "Motor with its vibration sensor, status LEDs behind"
+caption_2: "Propellers off, ready for a check"
+caption_3: "Dashboard after a passed check: READY to fly"
 ---
 
 ## Problem

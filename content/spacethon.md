@@ -7,6 +7,10 @@ tags: [Python, LSTM, Keras, Anomaly detection, Time series]
 role: "Team member"
 team: "hackathon team"
 repo: none
+card: "AI model that spots faults in NASA satellite data"
+caption_cover: "Fault found in real NASA satellite data"
+caption_1: "Model error jumps when the fault starts"
+caption_2: "Precision of each model we tried"
 ---
 
 ## Problem
