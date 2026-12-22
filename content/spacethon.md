@@ -1,4 +1,5 @@
 ---
+order: 6
 title: "Satellite Fault Detection"
 summary: "An LSTM model that finds faults in real NASA satellite telemetry, built at the Spacethon 2026 hackathon."
 year: 2026

@@ -1,4 +1,5 @@
 ---
+order: 1
 title: "77 GHz Radar Antenna Array"
 summary: "A 1x8 series-fed microstrip patch array for automotive radar, designed and simulated in HFSS."
 year: 2026

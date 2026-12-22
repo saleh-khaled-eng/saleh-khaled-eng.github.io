@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyCheck · Saleh Khaled</title>
+<meta name="description" content="A pre-flight check that measures the health of each drone motor and blocks arming when one is faulty.">
+<meta property="og:title" content="SkyCheck · Saleh Khaled">
+<meta property="og:description" content="A pre-flight check that measures the health of each drone motor and blocks arming when one is faulty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../">
+    <span class="name">Saleh Khaled</span>
+    <span class="role">Electrical Engineer · IoT &amp; Embedded Systems · RF</span>
+  </a>
+  <nav>
+    <a href="../../#projects">Projects</a>
+    <a class="icon" href="https://www.linkedin.com/in/saleh-khaled-a48b70276" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+    <a class="icon" href="https://github.com/saleh-khaled-eng" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a class="icon" href="mailto:saleh.khaled.510@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+  </nav>
+</header>
+<main>
+<article class="project">
+  <a class="back" href="../../">← All projects</a>
+  <h1>SkyCheck</h1>
+  <p class="summary">A pre-flight check that measures the health of each drone motor and blocks arming when one is faulty.</p>
+  <div class="tags"><span>ESP32-S3</span><span>MQTT over TLS</span><span>Python</span><span>Flask</span><span>Mosquitto</span><span>MAVLink</span><span>scikit-learn</span><span>ThingsBoard</span></div>
+  <img class="hero" src="../../assets/skycheck/cover.png" alt="">
+  <div class="layout">
+    <aside><dl><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Team member</dd></div><div><dt>Team</dt><dd>team of 4</dd></div></dl><div class="links"><a class="btn" href="https://github.com/saleh-khaled-eng/SkyCheck/tree/final-implementation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg> Source code</a></div></aside>
+    <div class="prose"><h3>Problem</h3>
+<p>Pilots usually check drone motors by eye before a flight. Small faults are easy to miss, and nothing is recorded.</p>
+<h3>What we built</h3>
+<p>SkyCheck spins one motor at a time for 7 seconds with the propellers off, measures the vibration, and gives one answer: READY, CAUTION or NOT READY. After NOT READY it stops the flight controller from arming.</p>
+<h3>How it works</h3>
+<ul><li><strong>On the drone:</strong> an ESP32-S3 reads four vibration sensors at 500 Hz, plus a microphone and a temperature sensor. It sends only the computed features, about 3 KB per check instead of 192 KB of raw data.</li><li><strong>On the laptop:</strong> a Python application receives the data over encrypted MQTT, compares each motor with its own healthy baseline and shows the result on a live dashboard.</li><li><strong>In the cloud:</strong> ThingsBoard keeps the history of every check.</li></ul>
+<h3>Results</h3>
+<ul><li>0 false alarms in 40 healthy motor results.</li><li>Every tape fault was detected, including a very small one that only the neighbouring sensors could see.</li><li>It found a real fault nobody planned: a wire pressing on a motor.</li><li>The decision takes 55 to 69 ms, and the median MQTT round trip is 8.1 ms.</li><li>Arming was blocked on the real Pixhawk until a new check passed.</li></ul>
+<p>The simple baseline ratio worked as well as the machine learning score, so it makes the decision. All tests were on one drone, at 15 % throttle, without propellers.</p></div>
+  </div>
+  <div class="gallery"><img src="../../assets/skycheck/1.jpg" alt="" loading="lazy"><img src="../../assets/skycheck/2.jpg" alt="" loading="lazy"><img src="../../assets/skycheck/3.jpg" alt="" loading="lazy"></div>
+  <nav class="pager">
+    <a href="../antenna-77ghz-array/">← 77 GHz Radar Antenna Array</a>
+    <a href="../medirun/">MediRun →</a>
+  </nav>
+</article>
+</main>
+<footer>
+  <span>Saleh Khaled · Electrical Engineer · IoT &amp; Embedded Systems · RF</span>
+  <span><a href="https://www.linkedin.com/in/saleh-khaled-a48b70276">LinkedIn</a><a href="https://github.com/saleh-khaled-eng">GitHub</a><a href="mailto:saleh.khaled.510@gmail.com">Email</a></span>
+</footer>
+</body>
+</html>

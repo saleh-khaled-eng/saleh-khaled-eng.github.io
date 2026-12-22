@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fall Detector · Saleh Khaled</title>
+<meta name="description" content="An Arduino bedside monitor that calls for help after a fall, a loud cough or an unusual temperature.">
+<meta property="og:title" content="Fall Detector · Saleh Khaled">
+<meta property="og:description" content="An Arduino bedside monitor that calls for help after a fall, a loud cough or an unusual temperature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../">
+    <span class="name">Saleh Khaled</span>
+    <span class="role">Electrical Engineer · IoT &amp; Embedded Systems · RF</span>
+  </a>
+  <nav>
+    <a href="../../#projects">Projects</a>
+    <a class="icon" href="https://www.linkedin.com/in/saleh-khaled-a48b70276" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+    <a class="icon" href="https://github.com/saleh-khaled-eng" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a class="icon" href="mailto:saleh.khaled.510@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+  </nav>
+</header>
+<main>
+<article class="project">
+  <a class="back" href="../../">← All projects</a>
+  <h1>Fall Detector</h1>
+  <p class="summary">An Arduino bedside monitor that calls for help after a fall, a loud cough or an unusual temperature.</p>
+  <div class="tags"><span>Arduino</span><span>C++</span><span>MPU9250</span><span>DHT11</span><span>Sensors</span></div>
+  <img class="hero" src="../../assets/fall-detector-arduino/cover.png" alt="">
+  <div class="layout">
+    <aside><dl><div><dt>Year</dt><dd>2025</dd></div><div><dt>Role</dt><dd>Team member</dd></div><div><dt>Team</dt><dd>small team</dd></div></dl><div class="links"><a class="btn" href="https://github.com/saleh-khaled-eng/fall-detector-arduino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg> Source code</a></div></aside>
+    <div class="prose"><h3>Problem</h3>
+<p>A patient who falls or faints alone may not be able to call for help.</p>
+<h3>What we built</h3>
+<p>A bedside prototype on an Arduino board. It watches movement, sound and temperature, shows the state on a small screen, and uses a buzzer and LEDs to call for attention. A push button lets the patient ask for a doctor and also stops the alarm.</p>
+<h3>How it works</h3>
+<ul><li><strong>Falls:</strong> an MPU9250 accelerometer measures total acceleration. Above 1.5 g the screen shows "Fall or Fainted" and the buzzer keeps sounding until the button is pressed.</li><li><strong>Sound:</strong> a loud cough or sneeze lights an LED and shows "Need help?".</li><li><strong>Temperature:</strong> a DHT11 sensor drives three LEDs for hot (28 C or more), normal and cold (below 18 C).</li><li><strong>Log:</strong> every reading is also printed on the serial port.</li></ul>
+<h3>Results</h3>
+<p>The prototype was assembled on a breadboard and shown at a student event at KFUPM. No accuracy test was recorded, so there are no detection numbers to report.</p>
+<p>It is a learning prototype, not a medical device. The thresholds were set by hand, and the program pauses its sensors while it shows a message. A next version would remove those pauses and test the fall threshold with real recordings.</p></div>
+  </div>
+  <div class="gallery"><img src="../../assets/fall-detector-arduino/1.jpg" alt="" loading="lazy"></div>
+  <nav class="pager">
+    <a href="../spacethon/">← Satellite Fault Detection</a>
+    <a href="../lakhbata/">Lakhbata →</a>
+  </nav>
+</article>
+</main>
+<footer>
+  <span>Saleh Khaled · Electrical Engineer · IoT &amp; Embedded Systems · RF</span>
+  <span><a href="https://www.linkedin.com/in/saleh-khaled-a48b70276">LinkedIn</a><a href="https://github.com/saleh-khaled-eng">GitHub</a><a href="mailto:saleh.khaled.510@gmail.com">Email</a></span>
+</footer>
+</body>
+</html>

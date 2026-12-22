@@ -1,11 +1,12 @@
 ---
+order: 2
 title: "SkyCheck"
 summary: "A pre-flight check that measures the health of each drone motor and blocks arming when one is faulty."
 year: 2026
 tags: [ESP32-S3, MQTT over TLS, Python, Flask, Mosquitto, MAVLink, scikit-learn, ThingsBoard]
 role: "Team member"
 team: "team of 4"
-repo: https://github.com/saleh-khaled-eng/SkyCheck
+repo: https://github.com/saleh-khaled-eng/SkyCheck/tree/final-implementation
 ---
 
 ## Problem
