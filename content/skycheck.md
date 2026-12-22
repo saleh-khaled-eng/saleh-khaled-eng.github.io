@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 1
 title: "SkyCheck"
 summary: "A pre-flight check that measures the health of each drone motor and blocks arming when one is faulty."
 year: 2026

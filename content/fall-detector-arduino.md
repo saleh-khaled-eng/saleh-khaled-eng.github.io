@@ -1,5 +1,6 @@
 ---
 order: 7
+hidden: true
 title: "Fall Detector"
 summary: "An Arduino bedside monitor that calls for help after a fall, a loud cough or an unusual temperature."
 year: 2025
