@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Building Energy Monitoring · Saleh Khaled</title>
+<meta name="description" content="Senior design project: a Raspberry Pi and Zigbee network that reads room sensors and smart plugs for a building digital twin.">
+<meta property="og:title" content="Smart Building Energy Monitoring · Saleh Khaled">
+<meta property="og:description" content="Senior design project: a Raspberry Pi and Zigbee network that reads room sensors and smart plugs for a building digital twin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../">
+    <span class="name">Saleh Khaled</span>
+    <span class="role">Electrical Engineer · IoT &amp; Embedded Systems · RF</span>
+  </a>
+  <nav>
+    <a href="../../#projects">Projects</a>
+    <a class="icon" href="https://www.linkedin.com/in/saleh-khaled-a48b70276" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+    <a class="icon" href="https://github.com/saleh-khaled-eng" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a class="icon" href="mailto:saleh.khaled.510@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+  </nav>
+</header>
+<main>
+<article class="project">
+  <a class="back" href="../../">← All projects</a>
+  <h1>Smart Building Energy Monitoring</h1>
+  <p class="summary">Senior design project: a Raspberry Pi and Zigbee network that reads room sensors and smart plugs for a building digital twin.</p>
+  <div class="tags"><span>Raspberry Pi</span><span>Zigbee</span><span>Zigbee2MQTT</span><span>MQTT</span><span>Mosquitto</span><span>Smart plugs</span><span>ESP32 circuit design</span></div>
+  <figure class="hero"><img src="../../assets/senior-project/cover.jpg" alt="Zigbee sensors and smart plugs beside the gateway" loading="lazy"><figcaption>Zigbee sensors and smart plugs beside the gateway</figcaption></figure>
+  <div class="layout">
+    <aside><dl><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Electrical engineering</dd></div><div><dt>Team</dt><dd>team of 6</dd></div></dl><div class="links"></div></aside>
+    <div class="prose"><h3>Problem</h3>
+<p>Maintenance teams often find building faults late, because room conditions, power use and building drawings live in separate places.</p>
+<h3>What was built</h3>
+<p>A team from several engineering majors built a prototype that links a 3D building model, room sensors, a web dashboard, an AI assistant and a duct inspection robot. My side was electrical: the sensing hardware and power monitoring. The Zigbee network was shared work with a teammate.</p>
+<h3>Electrical work</h3>
+<ul><li>A Raspberry Pi 4 with a Zigbee USB dongle works as the local gateway.</li><li>Motion, light, temperature and humidity sensors report to it, together with smart plugs that measure voltage, current, power and energy.</li><li>Zigbee2MQTT translates the Zigbee messages and a Mosquitto broker on the Pi passes them on.</li><li>I also designed a custom ESP32 smart plug with an isolated 5 V supply, voltage and current sensing, and a relay. It is shown here as a circuit design; the installed plugs are commercial units.</li></ul>
+<p>The first version sent data straight to a cloud broker, but the university Wi-Fi blocked it. Moving the broker onto the Pi fixed this.</p>
+<h3>Results</h3>
+<ul><li>A smart plug read 1184 W on a microwave rated at 1200 W, a 1.33% difference. This was one check against the label, not a calibrated meter.</li><li>A reading took 7.34 seconds to travel from sensor to dashboard.</li><li>The team logged about 99% uptime over roughly 72 hours.</li><li>The gateway resumed working after its power was cycled off and on.</li></ul></div>
+  </div>
+  <div class="gallery"><figure><img src="../../assets/senior-project/1.jpg" alt="Raspberry Pi gateway with its Zigbee antenna" loading="lazy"><figcaption>Raspberry Pi gateway with its Zigbee antenna</figcaption></figure><figure><img src="../../assets/senior-project/2.jpg" alt="Two energy-metering smart plugs in the lab" loading="lazy"><figcaption>Two energy-metering smart plugs in the lab</figcaption></figure><figure><img src="../../assets/senior-project/3.jpg" alt="Live sensor and plug readings in Zigbee2MQTT" loading="lazy"><figcaption>Live sensor and plug readings in Zigbee2MQTT</figcaption></figure><figure><img src="../../assets/senior-project/4.jpg" alt="Circuit design for a custom ESP32 smart plug" loading="lazy"><figcaption>Circuit design for a custom ESP32 smart plug</figcaption></figure></div>
+  <nav class="pager">
+    <a href="../medirun/">← MediRun</a>
+    <a href="../fpv-drone/">FPV Freestyle Drone →</a>
+  </nav>
+</article>
+</main>
+<footer>
+  <span>Saleh Khaled · Electrical Engineer · IoT &amp; Embedded Systems · RF</span>
+  <span><a href="https://www.linkedin.com/in/saleh-khaled-a48b70276">LinkedIn</a><a href="https://github.com/saleh-khaled-eng">GitHub</a><a href="mailto:saleh.khaled.510@gmail.com">Email</a></span>
+</footer>
+</body>
+</html>
