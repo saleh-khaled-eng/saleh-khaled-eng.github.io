@@ -8,10 +8,11 @@ role: "Antenna design and simulation"
 team: "team of 2"
 repo: https://github.com/saleh-khaled-eng/antenna-77ghz-array
 card: "Antenna for car radar, simulated in HFSS"
-caption_cover: "3D model of the 1x8 patch array"
+caption_cover: "3D render of the 1x8 patch array"
 caption_1: "S11: best match near 77.2 GHz"
 caption_2: "3D gain pattern, 12.08 dB peak"
 caption_3: "Gain against angle at 78.5 GHz"
+caption_4: "Simulated surface current on the patches, 78.5 GHz"
 ---
 
 ## Problem
