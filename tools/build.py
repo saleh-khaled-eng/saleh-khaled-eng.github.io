@@ -21,6 +21,7 @@ Captions: add caption_cover, caption_1, caption_2... (image file name without ex
 Images live in assets/<slug>/ (cover.png or cover.jpg, plus any others).
 Run: python3 tools/build.py   (writes index.html and projects/<slug>/index.html)
 """
+import hashlib
 import html
 import os
 import re
@@ -33,6 +34,9 @@ TITLE = "Electrical Engineer · IoT & Embedded Systems · RF"
 EMAIL = "saleh.khaled.510@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/saleh-khaled-a48b70276"
 SITE = "https://saleh-khaled-eng.github.io"
+# changes with the stylesheet, so browsers never show a new page with old styles
+with open(os.path.join(ROOT, "style.css"), "rb") as f:
+    CSS_VERSION = hashlib.sha1(f.read()).hexdigest()[:8]
 GITHUB = "https://github.com/saleh-khaled-eng"
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 
@@ -152,7 +156,7 @@ def page(title, body, depth, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}style.css">
+<link rel="stylesheet" href="{up}style.css?v={CSS_VERSION}">
 </head>
 <body>
 <header class="top">
