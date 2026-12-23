@@ -147,26 +147,23 @@ def clip(p):
             + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
 
 
-def page(title, body, depth, desc, path=""):
+def page(title, body, depth, desc, path="", short=""):
     up = "../" * depth
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:url" content="{SITE}/{path}">
-<meta property="og:site_name" content="{NAME}">
-<meta property="og:image" content="{SITE}/assets/share-card-light.jpg">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(short or desc)}">
+<meta property="og:image" content="{SITE}/assets/share-card-wide.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="{NAME}, Engineering Portfolio">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1005">
 <link rel="icon" href="{up}favicon.ico" sizes="32x32">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
@@ -236,7 +233,7 @@ def main():
                      + (f'<span class="ccap">{html.escape(p["card"])}</span>' if p.get("card") else "") + "</a>")
     index = f'<section id="projects" class="grid">\n' + "\n".join(cards) + "\n</section>"
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
-        page(f"{NAME} · Engineering Portfolio", index, 0, f"{NAME}, {TITLE}. Selected engineering projects."))
+        page(f"{NAME} · Engineering Portfolio", index, 0, f"{NAME}, {TITLE}. Selected engineering projects.", short=TITLE))
 
     pdir = os.path.join(ROOT, "projects")
     if os.path.isdir(pdir):
