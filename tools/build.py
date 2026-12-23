@@ -161,10 +161,10 @@ def page(title, body, depth, desc, path=""):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}/{path}">
 <meta property="og:site_name" content="{NAME}">
-<meta property="og:image" content="{SITE}/assets/share-card-1x8.jpg">
+<meta property="og:image" content="{SITE}/assets/share-card-light.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="{NAME}, Engineering Portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}favicon.ico" sizes="32x32">
