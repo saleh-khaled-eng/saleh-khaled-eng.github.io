@@ -19,6 +19,7 @@ Markdown body.
 Captions: add caption_cover, caption_1, caption_2... (image file name without extension).
 "hidden: true" keeps a project off the site.
 Images live in assets/<slug>/ (cover.png or cover.jpg, plus any others).
+clip.mp4 + clip-poster.jpg in the same folder add a short silent video (caption_clip).
 Run: python3 tools/build.py   (writes index.html and projects/<slug>/index.html)
 """
 import hashlib
@@ -112,7 +113,7 @@ def images(slug):
     d = os.path.join(ROOT, "assets", slug)
     if not os.path.isdir(d):
         return None, []
-    files = sorted(f for f in os.listdir(d) if f.lower().endswith(IMG_EXT))
+    files = sorted(f for f in os.listdir(d) if f.lower().endswith(IMG_EXT) and not f.startswith("clip"))
     cover = next((f for f in files if f.lower().startswith("cover")), files[0] if files else None)
     rest = [f for f in files if f != cover]
     return cover, rest
@@ -132,6 +133,17 @@ def figure(p, filename, cls=""):
     cap = caption(p, filename)
     src = f'../../assets/{p["slug"]}/{filename}'
     return (f'<figure{cls}><img src="{src}" alt="{cap}" loading="lazy">'
+            + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
+
+
+def clip(p):
+    """Short silent video; nothing but the poster loads until the visitor presses play."""
+    base = f'assets/{p["slug"]}/clip'
+    if not os.path.isfile(os.path.join(ROOT, base + ".mp4")):
+        return ""
+    cap = caption(p, "clip.mp4")
+    return (f'<figure class="clip"><video src="../../{base}.mp4" poster="../../{base}-poster.jpg" aria-label="{cap}"'
+            ' controls muted loop playsinline preload="none"></video>'
             + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
 
 
@@ -257,6 +269,7 @@ def main():
     <aside><dl>{''.join(facts)}</dl><div class="links">{''.join(links)}</div></aside>
     <div class="prose">{md(p['body'])}</div>
   </div>
+  {clip(p)}
   {f'<div class="gallery">{gal}</div>' if gal else ''}
   <nav class="pager">
     <a href="../{prev_p['slug']}/">← {html.escape(prev_p.get('title', prev_p['slug']))}</a>
