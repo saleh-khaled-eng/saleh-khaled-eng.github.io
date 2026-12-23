@@ -8,11 +8,12 @@ role: "Electrical engineering"
 team: "team of 6"
 repo: none
 card: "Zigbee sensors and smart plugs for buildings"
-caption_cover: "Zigbee sensors and smart plugs beside the gateway"
+caption_cover: "3D illustration: sensors and plugs linked to the gateway"
 caption_1: "Raspberry Pi gateway with its Zigbee antenna"
 caption_2: "Two energy-metering smart plugs in the lab"
 caption_3: "Live sensor and plug readings in Zigbee2MQTT"
 caption_4: "Circuit design for a custom ESP32 smart plug"
+caption_5: "Zigbee sensors and smart plugs beside the gateway"
 ---
 
 ## Problem
