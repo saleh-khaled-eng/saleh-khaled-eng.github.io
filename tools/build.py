@@ -135,7 +135,7 @@ def figure(p, filename, cls=""):
             + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
 
 
-def page(title, body, depth, desc):
+def page(title, body, depth, desc, path=""):
     up = "../" * depth
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -147,12 +147,17 @@ def page(title, body, depth, desc):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}/{path}">
 <meta property="og:site_name" content="{NAME}">
-<meta property="og:image" content="{SITE}/assets/share-card-gold.jpg">
+<meta property="og:image" content="{SITE}/assets/share-card-antenna.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{NAME}, Engineering Portfolio">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{up}favicon.ico" sizes="32x32">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -260,7 +265,7 @@ def main():
 </article>"""
         os.makedirs(os.path.join(ROOT, "projects", s), exist_ok=True)
         open(os.path.join(ROOT, "projects", s, "index.html"), "w", encoding="utf-8").write(
-            page(f"{p.get('title', s)} · {NAME}", body, 2, p.get("summary", "")))
+            page(f"{p.get('title', s)} · {NAME}", body, 2, p.get("summary", ""), f"projects/{s}/"))
     print(f"built {len(projects)} projects")
 
 

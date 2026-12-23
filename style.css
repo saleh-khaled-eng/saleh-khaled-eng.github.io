@@ -132,18 +132,15 @@ footer a:hover { color: var(--ivory); }
 
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-/* decoration: stays in the page margins, never behind content */
-body::before, main::before, main::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  background: center / contain no-repeat;
-}
+/* small dots near the page edges, never behind content */
 body { isolation: isolate; }
-body::before { top: 0; right: 0; width: 300px; height: 300px; background-image: url(assets/decor-corner.svg); }
-main::before, main::after { display: none; width: 120px; height: 560px; }
-main::before { left: 0; top: 300px; background-image: url(assets/decor-left.svg); }
-main::after { right: 0; bottom: 180px; background-image: url(assets/decor-right.svg); }
-@media (min-width: 1340px) { body::before { width: 420px; height: 420px; } }
-@media (min-width: 1480px) { main::before, main::after { display: block; } }
+body::before, body::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; bottom: 0; width: clamp(16px, calc((100% - 1176px) / 2 - 8px), 160px);
+  background: url(assets/decor-dots.svg) 0 0 repeat-y;
+}
+body::before { left: 0; background-position-y: 520px; }
+body::after { right: 0; transform: scaleX(-1); }
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
@@ -155,7 +152,7 @@ main::after { right: 0; bottom: 180px; background-image: url(assets/decor-right.
 @media (max-width: 560px) {
   .top { padding: 28px 20px 20px; flex-direction: column; }
   main, footer { padding-left: 20px; padding-right: 20px; }
-  body::before { width: 190px; height: 190px; }
+  body::before, body::after { width: 14px; opacity: .7; }
   .grid { grid-template-columns: 1fr; }
   .card.feature { grid-column: auto; grid-row: auto; }
   .card.feature .thumb { min-height: 0; aspect-ratio: 4/3; }
