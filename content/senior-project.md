@@ -9,6 +9,7 @@ team: "team of 6"
 repo: none
 card: "Zigbee sensors and smart plugs for buildings"
 caption_cover: "3D illustration: sensors and plugs linked to the gateway"
+caption_clip: "The team's dashboard: opening the 3D building model and selecting a ceiling"
 caption_1: "Raspberry Pi gateway with its Zigbee antenna"
 caption_2: "Two energy-metering smart plugs in the lab"
 caption_3: "Live sensor and plug readings in Zigbee2MQTT"

@@ -9,6 +9,7 @@ team: "team of 4"
 repo: https://github.com/saleh-khaled-eng/SkyCheck/tree/final-implementation
 card: "Checks drone motors before every flight"
 caption_cover: "The test drone with the SkyCheck box on top"
+caption_clip: "A motor spinning on the drone, then the box with its red status light on"
 caption_1: "Motor close-up, with the SkyCheck box behind"
 caption_2: "The final drone from the other side, microphone on top"
 caption_3: "Dashboard after a passed check: READY to fly"

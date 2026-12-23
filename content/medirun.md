@@ -10,6 +10,7 @@ repo: https://github.com/saleh-khaled-eng/medirun
 video: https://youtu.be/HagTkJxsstw
 card: "Small robot car that delivers items inside a hospital"
 caption_cover: "3D illustration of the delivery car"
+caption_clip: "The car follows the line, stops at the door marked with a circle and turns green"
 caption_1: "The real car following its line"
 caption_2: "FreeRTOS tasks across the two ESP32 cores"
 caption_3: "On-board model recognising a door sign"
