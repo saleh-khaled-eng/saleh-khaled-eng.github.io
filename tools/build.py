@@ -204,7 +204,10 @@ def main():
 
     cards = []
     for i, p in enumerate(projects):
-        cls = "card feature" if i == 0 else "card"
+        # end with rows of two larger cards when rows of three would leave gaps
+        halves = {0: 0, 1: 4, 2: 2}[(len(projects) - 3) % 3]
+        wide = i >= 3 and i >= len(projects) - halves
+        cls = "card feature" if i == 0 else "card wide" if wide else "card"
         img = (f'<img src="assets/{p["slug"]}/{p["cover"]}" alt="{html.escape(p.get("title", p["slug"]))}" loading="lazy">'
                if p["cover"] else '<div class="ph"></div>')
         cards.append(f'<a class="{cls}" href="projects/{p["slug"]}/"><div class="thumb">{img}</div>'

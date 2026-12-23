@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 title: "FPV Freestyle Drone"
 summary: "A 5-inch FPV drone with a 3D-printed frame, built, configured and flown at the KFUPM FabLab."
 year: 2026

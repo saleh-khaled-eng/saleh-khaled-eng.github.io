@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUAS 2026 Competition Drone · Saleh Khaled</title>
+<meta name="description" content="An autonomous six-motor drone that won 1st place in Mission Demonstration at SUAS 2026. I was responsible for the electrical and power system.">
+<meta property="og:title" content="SUAS 2026 Competition Drone · Saleh Khaled">
+<meta property="og:description" content="An autonomous six-motor drone that won 1st place in Mission Demonstration at SUAS 2026. I was responsible for the electrical and power system.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saleh Khaled">
+<meta property="og:image" content="https://saleh-khaled-eng.github.io/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Saleh Khaled, Engineering Portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../">
+    <span class="name">Saleh Khaled</span>
+    <span class="role">Electrical Engineer · IoT &amp; Embedded Systems · RF</span>
+  </a>
+  <nav>
+    <a href="../../#projects">Projects</a>
+    <a class="icon" href="https://www.linkedin.com/in/saleh-khaled-a48b70276" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+    <a class="icon" href="https://github.com/saleh-khaled-eng" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a class="icon" href="mailto:saleh.khaled.510@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+  </nav>
+</header>
+<main>
+<article class="project">
+  <a class="back" href="../../">← All projects</a>
+  <h1>SUAS 2026 Competition Drone</h1>
+  <p class="summary">An autonomous six-motor drone that won 1st place in Mission Demonstration at SUAS 2026. I was responsible for the electrical and power system.</p>
+  <div class="tags"><span>Power systems</span><span>Li-ion batteries</span><span>Wiring and soldering</span><span>ArduPilot</span><span>Cube Orange+</span><span>Jetson Orin Nano</span></div>
+  <figure class="hero"><img src="../../assets/suas-2026/cover.png" alt="ASCENT-1, the competition drone, with its payload system" loading="lazy"><figcaption>ASCENT-1, the competition drone, with its payload system</figcaption></figure>
+  <div class="layout">
+    <aside><dl><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Electrical and power system</dd></div><div><dt>Team</dt><dd>KFUPM ASCENT team</dd></div></dl><div class="links"></div></aside>
+    <div class="prose"><h3>Mission</h3>
+<p>SUAS is an international student drone competition, held in September 2026 in Tulsa, USA. The drone has to fly a route by itself, map an area, find targets on the ground and lower a payload to them, all inside a 45-minute mission.</p>
+<h3>The drone</h3>
+<p>ASCENT-1 is a modified commercial airframe, the Aurelia X6 MAX, with six motors. A Cube Orange+ flies it with ArduCopter, and a Jetson Orin Nano runs the camera and target detection. The team added the detection system and a winch that lowers the payload.</p>
+<h3>My work: electrical and power system</h3>
+<ul><li>Drew the power and signal diagram. It covers the 24 V main supply for the six motors and flight controller, and a separate 12 V supply with a regulator for the Jetson and the winch.</li><li>Planned where the batteries sit, how the packs connect in parallel and where the voltage is stepped down.</li><li>Calculated battery charge and voltage needs for the endurance tests.</li><li>Soldered and routed the wiring to the flight controller, Jetson, speed controllers, servos and payload.</li></ul>
+<p>The final battery is eleven 6S lithium-ion packs in parallel, 97.2 Wh each, so every pack stays under the 100 Wh transport limit.</p>
+<h3>Results</h3>
+<ul><li>The team won <strong>1st place in Mission Demonstration</strong> at SUAS 2026.</li><li>Battery use predicted by the team's energy model closely matched the measured use in logged flights.</li></ul></div>
+  </div>
+  <div class="gallery"><figure><img src="../../assets/suas-2026/1.jpg" alt="The drone in flight" loading="lazy"><figcaption>The drone in flight</figcaption></figure><figure><img src="../../assets/suas-2026/2.jpg" alt="Power and signal diagram of the drone" loading="lazy"><figcaption>Power and signal diagram of the drone</figcaption></figure><figure><img src="../../assets/suas-2026/3.jpg" alt="Predicted battery use against measured use" loading="lazy"><figcaption>Predicted battery use against measured use</figcaption></figure><figure><img src="../../assets/suas-2026/4.jpg" alt="The drone with its propellers folded" loading="lazy"><figcaption>The drone with its propellers folded</figcaption></figure></div>
+  <nav class="pager">
+    <a href="../skycheck/">← SkyCheck</a>
+    <a href="../antenna-77ghz-array/">77 GHz Radar Antenna Array →</a>
+  </nav>
+</article>
+</main>
+<footer>
+  <span>Saleh Khaled · Electrical Engineer · IoT &amp; Embedded Systems · RF</span>
+  <span><a href="https://www.linkedin.com/in/saleh-khaled-a48b70276">LinkedIn</a><a href="https://github.com/saleh-khaled-eng">GitHub</a><a href="mailto:saleh.khaled.510@gmail.com">Email</a></span>
+</footer>
+</body>
+</html>
