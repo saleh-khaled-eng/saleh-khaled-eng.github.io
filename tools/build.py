@@ -148,7 +148,7 @@ def page(title, body, depth, desc):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{NAME}">
-<meta property="og:image" content="{SITE}/assets/share-card.jpg">
+<meta property="og:image" content="{SITE}/assets/share-card-gold.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{NAME}, Engineering Portfolio">
